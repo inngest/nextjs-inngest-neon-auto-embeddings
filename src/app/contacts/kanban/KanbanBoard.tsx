@@ -56,7 +56,7 @@ export function KanbanBoard({ initialContacts }: Props) {
       STATUSES.includes(newStatus)
     ) {
       try {
-        const response = await fetch(`/api/contacts/${activeContact.id}`, {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/contacts/${activeContact.id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",

@@ -41,7 +41,23 @@ export async function POST(request: Request) {
 
         headers.forEach((header, index) => {
           if (values[index]) {
-            contact[header as keyof NewContact] = values[index];
+            const value = values[index];
+            // Type-safe assignment based on field type
+            switch (header) {
+              case "firstName":
+              case "lastName":
+              case "email":
+                contact[header] = value;
+                break;
+              case "phone":
+              case "company":
+                contact[header] = value;
+                break;
+              case "notes":
+                contact[header] = value;
+                break;
+              // Ignore other fields that might not be in the schema
+            }
           }
         });
 

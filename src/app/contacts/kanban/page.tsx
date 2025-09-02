@@ -1,12 +1,14 @@
 import { KanbanBoard } from "./KanbanBoard";
 
 export default async function KanbanPage() {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_APP_URL}/api/contacts`,
-    {
-      cache: "no-store",
-    }
-  );
+  const response = await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/contacts`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch contacts: ${response.status}`);
+  }
+
   const contacts = await response.json();
 
   return (
